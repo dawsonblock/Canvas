@@ -98,7 +98,8 @@ int main(void)
 	LOG_INF("===========================================");
 
 	/* Initialise BLE HCI controller (raw mode) */
-	err = bt_enable_raw(&bt_dev);
+	static const struct device *hci_dev;
+	err = bt_enable_raw(&hci_dev);
 	if (err) {
 		LOG_ERR("BLE HCI raw enable failed (err %d)", err);
 		return err;

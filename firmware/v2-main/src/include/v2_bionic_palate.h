@@ -11,6 +11,7 @@
 
 #include <stdint.h>
 #include <stdbool.h>
+#include <stddef.h>
 
 /* ── Version ─────────────────────────────────────────────── */
 #define V2_FW_VERSION_MAJOR   2
@@ -125,9 +126,17 @@ int  ipc_comm_init(void);
 
 /* ── Cross-module API ────────────────────────────────────── */
 void send_hid_report_to_network_core(const hid_report_t *report);
-int  haptic_click(uint32_t duration_ms);
-int  haptic_buzz(uint32_t duration_ms, uint32_t frequency_hz);
+int  ble_hid_send(const hid_report_t *report);
+int  sensor_touch_get(touch_sample_t *out);
+int  sensor_imu_get(imu_sample_t *out);
+bool sensor_tap_consume(void);
+bool sensor_double_tap_consume(void);
 ml_result_t tinyml_classify(const float *features, size_t feature_len);
 power_state_t power_get_state(void);
+uint8_t power_get_battery_pct(void);
+void power_report_activity(void);
+int  haptic_click(uint32_t duration_ms);
+int  haptic_buzz(uint32_t duration_ms, uint32_t frequency_hz);
+int  haptic_pattern(const uint32_t *on_off_ms, size_t count);
 
 #endif /* V2_BIONIC_PALATE_H */

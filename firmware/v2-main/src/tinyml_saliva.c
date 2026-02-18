@@ -36,13 +36,7 @@ static float feature_buffer[TOUCH_FEATURE_SIZE]; /* 4 ch × 10 samples = 40 */
 static touch_sample_t window[TOUCH_BUFFER_DEPTH];
 static int window_count;
 
-/* ── External sensor API (sensor_fusion.c) ───────────────── */
-extern int  sensor_touch_get(touch_sample_t *out);
-extern bool sensor_tap_consume(void);
-extern bool sensor_double_tap_consume(void);
-
-/* ── External BLE API (ble_hid.c) ────────────────────────── */
-extern int ble_hid_send(const hid_report_t *report);
+/* Cross-module APIs now declared in v2_bionic_palate.h */
 
 /* ── Calibration state ───────────────────────────────────── */
 static float baseline[TOUCH_NUM_CHANNELS];

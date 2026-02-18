@@ -35,10 +35,12 @@
 		};
 	};
 
-	haptic_en: haptic_en {
+	haptic_leds {
 		compatible = "gpio-leds";
-		gpios = <&gpio0 30 GPIO_ACTIVE_HIGH>;
-		label = "BOS1901 Haptic Enable";
+		haptic_en: haptic_en {
+			gpios = <&gpio0 30 GPIO_ACTIVE_HIGH>;
+			label = "BOS1901 Haptic Enable";
+		};
 	};
 };
 

@@ -1,0 +1,17 @@
+sample:
+  name: V2 Bionic Palate
+  description: >
+    Tongue-controlled BLE HID mouse with TinyML saliva rejection,
+    capacitive touch sensing, IMU gesture detection, NFC charging,
+    and haptic feedback. Targets nRF5340 dual-core SoC.
+
+common:
+  sysbuild: true
+  board_allow:
+    - nrf5340dk_nrf5340_cpuapp
+  tags:
+    - bluetooth
+    - hid
+    - sensor
+    - tinyml
+    - medical

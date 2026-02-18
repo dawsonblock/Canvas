@@ -1,0 +1,20 @@
+Reference,Description,Manufacturer,Part Number,Package,Quantity,Unit Price (CAD),Total (CAD),Supplier,Notes
+U1,BLE SiP Module (nRF5340-based),Insight SiP,ISP2053,LGA 8x8x1mm,1,18.00,18.00,Insight SiP Direct,Production SoC; drop-in for nRF5340
+U2,6-axis IMU,Bosch Sensortec,BMI323,LGA 2.5x3x0.9mm,1,5.00,5.00,Mouser Canada,Accel + gyro; I2C 0x69
+U3,NFC Energy Harvesting IC,STMicroelectronics,ST25DV64KC,BGA 3.6x3.6x0.8mm,1,4.50,4.50,Mouser Canada,I2C 0x57; EH output for charging
+U4,Piezoelectric Driver,Boreas Technologies,BOS1901,LFCSP 5x5mm,1,8.00,8.00,Boreas Direct,Haptic actuator driver; SPI config
+U5,Buck-Boost DC-DC Converter,Texas Instruments,TPS63010,DSBGA 2.0x1.5mm,1,3.50,3.50,DigiKey Canada,Input 2.5-5V → Output 3.3V
+U6,Lithium Charger IC,Various,TP4056,SOP-8,1,0.30,0.30,LCSC,For NFC harvested energy → battery
+BAT1,Solid-State Microbattery,Ensurge Micropower,SLB-series,1.0x3.5x5mm,1,15.00,15.00,Ensurge,1-5 mAh; 3.7V nominal
+C1-C8,Decoupling Capacitors 100nF,Various,GRM155R71C104K,0402,8,0.02,0.16,LCSC,MLCC X7R 16V
+C9-C10,Bulk Capacitors 10uF,Various,GRM188R61A106K,0603,2,0.10,0.20,LCSC,MLCC X5R 10V
+L1-L2,NFC Matching Inductors,Various,LQW15AN47NJ00,0402,2,0.15,0.30,LCSC,47nH ±5%; ultra-low profile
+R1-R4,Pull-up Resistors 4.7k,Various,RC0402FR-074K7L,0402,4,0.01,0.04,LCSC,I2C bus pull-ups
+R5-R8,RC Filter Resistors 10k,Various,RC0402FR-0710KL,0402,4,0.01,0.04,LCSC,Cap touch RC filter
+ANT1,NFC Antenna (PCB trace),N/A,N/A,PCB layer 4,1,0.00,0.00,Integrated,Spiral trace on bottom copper layer
+PCB1,4-Layer Flex PCB (polyimide),PCBWay Flex,Custom,0.15mm total,5,160.00,800.00,PCBWay,Medical-grade Kapton; LPI coverlay; 5-panel MOQ
+FRAME1,Titanium Retention Frame,Custom CNC,Ti-6Al-4V,Custom,3,200.00,600.00,Sask Polytechnic,5-axis CNC; includes setup cost
+MOLD1,LSR Injection Mold (aluminum),Custom,6061-Al,Custom,1,"5,000.00","5,000.00",Canadian mold shop,Core/cavity; runner + venting
+LSR1,Medical-Grade Liquid Silicone,NuSil Technology,MED-4940,Cartridge,1,250.00,250.00,NuSil Direct,ISO 10993 biocompatible; Shore A 40
+,,,,,,,,,,
+,SUBTOTAL,,,,,,"6,705.04",,

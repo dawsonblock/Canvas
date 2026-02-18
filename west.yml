@@ -1,0 +1,19 @@
+manifest:
+  self:
+    path: v2-bionic-palate
+
+  remotes:
+    - name: nrfconnect
+      url-base: https://github.com/nrfconnect
+
+  projects:
+    - name: sdk-nrf
+      remote: nrfconnect
+      revision: v2.4.0
+      path: firmware/ncs
+      import: true
+
+    - name: mcuboot
+      remote: nrfconnect
+      revision: v1.1.0-ncs1
+      path: firmware/bootloader/mcuboot

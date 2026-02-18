@@ -1,0 +1,59 @@
+{
+    "project": {
+        "name": "V2 Bionic Palate — Saliva Rejection",
+        "description": "Classifies 4-channel capacitive touch data to distinguish tongue contact from saliva interference in an intraoral BLE HID device.",
+        "version": "1.0.0"
+    },
+    "impulse": {
+        "input_block": {
+            "type": "time-series",
+            "window_size_ms": 100,
+            "window_increase_ms": 50,
+            "frequency_hz": 100,
+            "axes": ["ch0", "ch1", "ch2", "ch3"]
+        },
+        "processing_blocks": [
+            {
+                "type": "raw-data",
+                "name": "Raw ADC features",
+                "parameters": {
+                    "scale_axes": 1.0
+                }
+            }
+        ],
+        "learning_block": {
+            "type": "keras",
+            "name": "Neural Network Classifier",
+            "parameters": {
+                "layers": [
+                    {"type": "dense", "neurons": 32, "activation": "relu"},
+                    {"type": "dense", "neurons": 16, "activation": "relu"},
+                    {"type": "dense", "neurons": 4, "activation": "softmax"}
+                ],
+                "training_cycles": 100,
+                "learning_rate": 0.001,
+                "batch_size": 32,
+                "validation_split": 0.2
+            }
+        }
+    },
+    "classes": [
+        "tongue_touch",
+        "saliva_only",
+        "tongue_saliva_combined",
+        "dry_air"
+    ],
+    "deployment": {
+        "target": "zephyr",
+        "optimizations": {
+            "quantization": "int8",
+            "eon_compiler": true
+        },
+        "performance_targets": {
+            "accuracy_min_pct": 90,
+            "inference_time_max_ms": 5,
+            "model_size_max_kb": 100,
+            "ram_usage_max_kb": 16
+        }
+    }
+}

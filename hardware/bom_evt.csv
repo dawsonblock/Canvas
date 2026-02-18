@@ -1,0 +1,15 @@
+Reference,Description,Manufacturer,Part Number,Quantity,Unit Price (CAD),Total (CAD),Supplier,Notes
+U1,nRF5340 Development Kit (PCA10095),Nordic Semiconductor,NRF5340-DK,1,580.00,580.00,Mouser Canada,Dual-core Cortex-M33 + BLE 5.2 + J-Link debugger
+U2,MEMS Expansion Shield,STMicroelectronics,X-NUCLEO-IKS02A1,1,95.00,95.00,Mouser Canada,LSM6DSM IMU + LPS22HH baro; Arduino headers
+U3-U11,6-axis IMU (raw chips),Bosch Sensortec,BMI323,9,5.00,45.00,Mouser Canada,Sensor fusion testing; LGA 2.5x3.0x0.9mm
+U12-U13,NFC Energy Harvesting Eval Board,STMicroelectronics,ST25DV-DISCOVERY,2,60.00,120.00,Mouser Canada,I2C 0x57; energy harvesting + NFC tag
+BAT1,Solid-State Microbattery (samples),Ensurge Micropower,SLB-series,3,0.00,0.00,Ensurge (free samples),Apply via ensurge.com; 1-5 mAh SSB
+BAT2-BAT4,LTO Battery (fallback),Nichicon,SLB03070LR35,3,60.00,180.00,DigiKey Canada,Lithium titanate; if Ensurge samples unavailable
+J1-J10,Flexible breadboard jumpers + SMA connectors,Various,N/A,1,100.00,100.00,Amazon.ca,Assorted M/F jumpers + SMA for RF test
+C1,USB-C cables with UART adapters,Various,N/A,2,20.00,40.00,Amazon.ca,CP2102 or FTDI USB-UART
+T1,Multimeter,Various,N/A,1,100.00,100.00,Office supply,Basic DMM for voltage/current
+PS1,Bench power supply,Various,N/A,1,100.00,100.00,Office supply,0-30V adjustable; current-limited
+,,,,,,,,
+,SUBTOTAL,,,,,"1,360.00",,
+,Oscilloscope (borrowed from USask),,,,,,0.00,Free — university lab
+,Logic analyzer (borrowed from Sask Polytechnic),,,,,,0.00,Free — polytechnic lab

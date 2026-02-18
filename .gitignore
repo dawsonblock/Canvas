@@ -1,0 +1,34 @@
+# Build artifacts
+build/
+build_net/
+firmware/ncs/
+
+# Keys (NEVER commit production keys)
+firmware/bootloader/imgtool_key.pem
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+
+# Edge Impulse model binaries
+firmware/ml_models/*.eim
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Training data (large files)
+ai_training/training_data/*.csv
+!ai_training/training_data/.gitkeep
+
+# Deployment binaries
+deployment/firmware_releases/*.bin
+deployment/firmware_releases/*.ota

@@ -1,0 +1,28 @@
+V2 Bionic Palate — TinyML Model Metadata
+==========================================
+
+Model:          Saliva Rejection Classifier
+Framework:      Edge Impulse (TensorFlow Lite Micro)
+Architecture:   Dense NN (32 → 16 → 4 softmax)
+Quantization:   INT8 (post-training quantization)
+
+Input:
+  Feature size:     40 (4 channels × 10 samples)
+  Sample rate:      100 Hz
+  Window duration:  100 ms
+  Normalisation:    0.0–1.0 (raw ADC / 4096)
+
+Output Classes:
+  0: tongue_touch           — valid tongue contact
+  1: saliva_only            — saliva/moisture without touch
+  2: tongue_saliva_combined — touch during saliva presence
+  3: dry_air                — no contact, no moisture
+
+Performance Targets:
+  Accuracy:         > 90% on held-out test set
+  False positive:   < 5% (saliva classified as tongue)
+  Inference time:   < 5 ms on nRF5340 @ 128 MHz
+  Model size:       < 100 KB (flash)
+  RAM usage:        < 16 KB (inference buffer)
+
+Status: PLACEHOLDER — awaiting trained model from Edge Impulse Studio

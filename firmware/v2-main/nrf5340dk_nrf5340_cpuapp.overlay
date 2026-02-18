@@ -1,0 +1,113 @@
+/*
+ * V2 Bionic Palate — Devicetree Overlay
+ * Target: nRF5340 DK (PCA10095) Application Core
+ *
+ * Pin assignments:
+ *   I2C0: P0.26 (SDA), P0.27 (SCL) — BMI323 + ST25DV
+ *   ADC:  P0.02 (AIN0), P0.03 (AIN1), P0.28 (AIN4), P0.29 (AIN5) — Cap touch
+ *   GPIO: P0.04 (IMU INT1), P0.05 (IMU INT2), P0.30 (Haptic EN)
+ */
+
+/ {
+	aliases {
+		bmi323 = &bmi323;
+		st25dv = &st25dv;
+		adc0 = &adc;
+		haptic-en = &haptic_en;
+	};
+
+	chosen {
+		zephyr,console = &uart0;
+		zephyr,shell-uart = &uart0;
+	};
+
+	gpio_keys {
+		compatible = "gpio-keys";
+
+		imu_int1: imu_int1 {
+			gpios = <&gpio0 4 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+			label = "BMI323 INT1 (gesture)";
+		};
+
+		imu_int2: imu_int2 {
+			gpios = <&gpio0 5 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+			label = "BMI323 INT2 (freefall)";
+		};
+	};
+
+	haptic_en: haptic_en {
+		compatible = "gpio-leds";
+		gpios = <&gpio0 30 GPIO_ACTIVE_HIGH>;
+		label = "BOS1901 Haptic Enable";
+	};
+};
+
+&i2c0 {
+	status = "okay";
+	clock-frequency = <I2C_BITRATE_FAST>;  /* 400 kHz */
+
+	/* Bosch BMI323 6-axis IMU */
+	bmi323: bmi323@69 {
+		compatible = "bosch,bmi323";
+		reg = <0x69>;
+		int1-gpios = <&gpio0 4 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+		int2-gpios = <&gpio0 5 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+	};
+
+	/* ST25DV NFC energy harvester */
+	st25dv: st25dv@57 {
+		compatible = "st,st25dv";
+		reg = <0x57>;
+	};
+};
+
+&adc {
+	status = "okay";
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	/* Capacitive touch channel 0 — P0.02 / AIN0 */
+	channel@0 {
+		reg = <0>;
+		zephyr,gain = "ADC_GAIN_1_5";
+		zephyr,reference = "ADC_REF_INTERNAL";
+		zephyr,acquisition-time = <ADC_ACQ_TIME(ADC_ACQ_TIME_MICROSECONDS, 40)>;
+		zephyr,input-positive = <NRF_SAADC_AIN0>;
+		zephyr,resolution = <12>;
+	};
+
+	/* Capacitive touch channel 1 — P0.03 / AIN1 */
+	channel@1 {
+		reg = <1>;
+		zephyr,gain = "ADC_GAIN_1_5";
+		zephyr,reference = "ADC_REF_INTERNAL";
+		zephyr,acquisition-time = <ADC_ACQ_TIME(ADC_ACQ_TIME_MICROSECONDS, 40)>;
+		zephyr,input-positive = <NRF_SAADC_AIN1>;
+		zephyr,resolution = <12>;
+	};
+
+	/* Capacitive touch channel 2 — P0.28 / AIN4 */
+	channel@4 {
+		reg = <4>;
+		zephyr,gain = "ADC_GAIN_1_5";
+		zephyr,reference = "ADC_REF_INTERNAL";
+		zephyr,acquisition-time = <ADC_ACQ_TIME(ADC_ACQ_TIME_MICROSECONDS, 40)>;
+		zephyr,input-positive = <NRF_SAADC_AIN4>;
+		zephyr,resolution = <12>;
+	};
+
+	/* Capacitive touch channel 3 — P0.29 / AIN5 */
+	channel@5 {
+		reg = <5>;
+		zephyr,gain = "ADC_GAIN_1_5";
+		zephyr,reference = "ADC_REF_INTERNAL";
+		zephyr,acquisition-time = <ADC_ACQ_TIME(ADC_ACQ_TIME_MICROSECONDS, 40)>;
+		zephyr,input-positive = <NRF_SAADC_AIN5>;
+		zephyr,resolution = <12>;
+	};
+};
+
+&uart0 {
+	status = "okay";
+	current-speed = <115200>;
+};
